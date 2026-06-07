@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GROUB BM · حلول رقمية احترافية</title>
+<meta name="description" content="GROUB BM - فريق متخصص في تطوير تطبيقات الموبايل وحلول إدارة الأعمال">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0a0f;--bg2:#111118;--bg3:#16161f;
+  --accent:#00d4ff;--accent2:#7b5ea7;
+  --text:#f0f0ff;--text2:#8888aa;
+  --border:rgba(255,255,255,0.07);
+  --fn:'Space Grotesk',sans-serif;
+  --far:'Noto Kufi Arabic',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--far);direction:rtl;overflow-x:hidden}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 3rem;height:64px;background:rgba(10,10,15,0.97);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:200;backdrop-filter:blur(12px)}
+.logo{font-family:var(--fn);font-size:1.3rem;font-weight:700;letter-spacing:2px;color:var(--text);text-decoration:none}
+.logo em{color:var(--accent);font-style:normal}
+.nav-links{display:flex;gap:.2rem}
+.nav-links a{padding:.42rem .95rem;border-radius:7px;font-size:.82rem;color:var(--text2);cursor:pointer;transition:all .2s;text-decoration:none}
+.nav-links a:hover,.nav-links a.act{background:rgba(0,212,255,.08);color:var(--accent)}
+.nav-cta{background:var(--accent);color:#000;border:none;padding:.42rem 1.1rem;border-radius:7px;font-family:var(--far);font-size:.82rem;font-weight:700;cursor:pointer;transition:opacity .2s}
+.nav-cta:hover{opacity:.85}
+
+/* HERO */
+.hero{padding:5rem 2rem 3.5rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(0,212,255,.05) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.htag{display:inline-flex;align-items:center;gap:.4rem;background:rgba(0,212,255,.07);border:1px solid rgba(0,212,255,.15);border-radius:20px;padding:.3rem .9rem;font-size:.73rem;color:var(--accent);margin-bottom:1.5rem;font-family:var(--fn);letter-spacing:1px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:blink 2s infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.hero h1{font-family:var(--fn);font-size:clamp(2.2rem,6vw,4rem);font-weight:700;line-height:1.1;margin-bottom:1rem;letter-spacing:-1px}
+.hero h1 .c1{color:var(--accent)}
+.hero h1 .c2{color:var(--accent2)}
+.hero p{color:var(--text2);font-size:.95rem;max-width:480px;margin:0 auto 2.5rem;line-height:1.9}
+.hero-btns{display:flex;gap:.85rem;justify-content:center;flex-wrap:wrap}
+.btn-p{background:var(--accent);color:#000;border:none;padding:.7rem 1.7rem;border-radius:8px;font-family:var(--far);font-size:.9rem;font-weight:700;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block}
+.btn-p:hover{opacity:.88;transform:translateY(-2px)}
+.btn-o{background:transparent;color:var(--text);border:1px solid var(--border);padding:.7rem 1.7rem;border-radius:8px;font-family:var(--far);font-size:.9rem;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block}
+.btn-o:hover{border-color:rgba(0,212,255,.4);color:var(--accent)}
+
+/* SEARCH */
+.search-area{max-width:520px;margin:3rem auto;padding:0 2rem}
+.sinput-wrap{position:relative;margin-bottom:.7rem}
+.sinput-wrap input{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:.78rem 1rem .78rem 2.9rem;color:var(--text);font-family:var(--far);font-size:.88rem;outline:none;transition:border-color .2s;direction:rtl}
+.sinput-wrap input:focus{border-color:rgba(0,212,255,.38)}
+.sinput-wrap input::placeholder{color:var(--text2)}
+.sico{position:absolute;left:.85rem;top:50%;transform:translateY(-50%);color:var(--text2);font-size:18px;pointer-events:none}
+.stags{display:flex;gap:.45rem;flex-wrap:wrap;justify-content:center}
+.stag{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:20px;padding:.2rem .68rem;font-size:.71rem;color:var(--text2);cursor:pointer;transition:all .2s}
+.stag:hover{border-color:rgba(0,212,255,.32);color:var(--accent)}
+
+/* SLIDER */
+.slider-section{margin-bottom:1rem;overflow:hidden}
+.slider-label{text-align:center;font-size:.69rem;letter-spacing:2.5px;color:var(--text2);margin-bottom:.9rem;font-family:var(--fn);text-transform:uppercase}
+.slider-mask{overflow:hidden}
+.track{display:flex;gap:14px;animation:scroll 32s linear infinite;width:max-content}
+.slider-mask:hover .track{animation-play-state:paused}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.scard{width:245px;flex-shrink:0;border-radius:11px;overflow:hidden;border:1px solid var(--border);background:var(--bg2);transition:border-color .25s;cursor:pointer}
+.scard:hover{border-color:rgba(0,212,255,.3)}
+.scard img{width:100%;height:142px;object-fit:cover;display:block}
+.scard-body{padding:.68rem .92rem}
+.scard-cat{font-size:.66rem;color:var(--accent);font-family:var(--fn);letter-spacing:1px;text-transform:uppercase;margin-bottom:.25rem}
+.scard-name{font-size:.83rem;font-weight:600;color:var(--text)}
+
+/* SERVICES */
+.section{padding:4rem 3rem}
+.sh{text-align:center;margin-bottom:2.5rem}
+.stg{font-size:.69rem;letter-spacing:2.5px;color:var(--accent);font-family:var(--fn);text-transform:uppercase;margin-bottom:.5rem}
+.stitle{font-size:1.7rem;font-weight:700;margin-bottom:.5rem}
+.ssub{color:var(--text2);font-size:.86rem;line-height:1.75;max-width:480px;margin:0 auto}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;max-width:900px;margin:0 auto}
+.svc{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.35rem 1.15rem;transition:all .25s;cursor:pointer}
+.svc:hover{border-color:rgba(0,212,255,.22);transform:translateY(-3px)}
+.svc-ico{width:44px;height:44px;border-radius:9px;background:rgba(0,212,255,.08);border:1px solid rgba(0,212,255,.13);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:.95rem;color:var(--accent)}
+.svc-t{font-size:.9rem;font-weight:600;margin-bottom:.38rem}
+.svc-d{font-size:.77rem;color:var(--text2);line-height:1.65}
+
+/* TEAM */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;max-width:700px;margin:0 auto}
+.tm-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.5rem 1.2rem;text-align:center;transition:all .25s}
+.tm-card:hover{border-color:rgba(123,94,167,.3);transform:translateY(-3px)}
+.tm-av{width:60px;height:60px;border-radius:50%;background:rgba(123,94,167,.15);border:2px solid rgba(123,94,167,.25);display:flex;align-items:center;justify-content:center;font-family:var(--fn);font-size:1.3rem;font-weight:700;color:var(--accent2);margin:0 auto 1rem}
+.tm-name{font-size:.95rem;font-weight:700;margin-bottom:.3rem}
+.tm-role{font-size:.78rem;color:var(--text2)}
+
+/* ABOUT */
+.about-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;max-width:900px;margin:0 auto}
+.abt h2{font-size:1.45rem;font-weight:700;margin-bottom:.7rem}
+.abt h2 span{color:var(--accent)}
+.abt p{color:var(--text2);font-size:.83rem;line-height:1.9;margin-bottom:1rem}
+.feats{display:flex;flex-direction:column;gap:.55rem}
+.feat{display:flex;align-items:center;gap:.55rem;font-size:.81rem}
+.fck{width:20px;height:20px;border-radius:50%;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--accent)}
+.astats{display:flex;flex-direction:column;gap:.75rem}
+.ast{background:var(--bg3);border-radius:10px;border:1px solid var(--border);padding:.95rem 1.15rem;display:flex;align-items:center;gap:.95rem}
+.an{font-family:var(--fn);font-size:1.55rem;font-weight:700;color:var(--accent);min-width:55px}
+.al{font-size:.78rem;color:var(--text2);line-height:1.55}
+
+/* CONTACT */
+.contact-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:3rem;text-align:center;max-width:700px;margin:0 auto}
+.contact-box h2{font-size:1.6rem;font-weight:700;margin-bottom:.7rem}
+.contact-box p{color:var(--text2);font-size:.88rem;line-height:1.8;margin-bottom:2rem}
+.clinks{display:flex;justify-content:center;gap:.85rem;flex-wrap:wrap}
+.clink{display:inline-flex;align-items:center;gap:.5rem;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:.62rem 1.15rem;color:var(--text);text-decoration:none;font-size:.82rem;transition:all .2s}
+.clink:hover{border-color:rgba(0,212,255,.35);color:var(--accent)}
+
+footer{border-top:1px solid var(--border);padding:1.75rem 3rem;text-align:center;color:var(--text2);font-size:.78rem}
+footer em{color:var(--accent);font-style:normal;font-family:var(--fn)}
+
+@media(max-width:680px){
+  nav{padding:0 1.2rem}
+  .nav-links a{padding:.38rem .6rem;font-size:.75rem}
+  .section{padding:3rem 1.2rem}
+  .about-box{grid-template-columns:1fr}
+  .hero{padding:3.5rem 1.2rem 2.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">GROUB<em>BM</em></a>
+  <div class="nav-links">
+    <a href="#" class="act">الرئيسية</a>
+    <a href="#services">خدماتنا</a>
+    <a href="#team">فريق BM</a>
+    <a href="#contact">تواصل</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">تواصل معنا</button>
+</nav>
+
+<div class="hero">
+  <div class="htag"><span class="dot"></span>GROUB BM · حلول رقمية</div>
+  <h1>نبني <span class="c1">حلولاً</span><br>رقمية <span class="c2">متكاملة</span></h1>
+  <p>من تطبيقات الموبايل إلى أنظمة إدارة الأعمال — نصنع تقنيات تخدم عملك وتنمو معك يوماً بعد يوم</p>
+  <div class="hero-btns">
+    <a href="#services" class="btn-p">اكتشف خدماتنا</a>
+    <a href="#contact" class="btn-o">تواصل معنا</a>
+  </div>
+</div>
+
+<div class="search-area">
+  <div class="sinput-wrap">
+    <i class="ti ti-search sico" aria-hidden="true"></i>
+    <input type="text" placeholder="ابحث عن خدمة أو حل...">
+  </div>
+  <div class="stags">
+    <span class="stag">تطبيق موبايل</span>
+    <span class="stag">إدارة أعمال</span>
+    <span class="stag">UI/UX</span>
+    <span class="stag">Flutter</span>
+    <span class="stag">قواعد بيانات</span>
+  </div>
+</div>
+
+<div class="slider-section">
+  <p class="slider-label">أعمالنا وخدماتنا</p>
+  <div class="slider-mask">
+    <div class="track" id="track"></div>
+  </div>
+</div>
+
+<section class="section" id="services">
+  <div class="sh">
+    <div class="stg">Our Services</div>
+    <h2 class="stitle">ما نقدمه لك</h2>
+    <p class="ssub">حلول تقنية متكاملة لتحويل أفكارك إلى منتجات ناجحة تخدم عملاءك</p>
+  </div>
+  <div class="grid4">
+    <div class="svc">
+      <div class="svc-ico"><i class="ti ti-device-mobile" aria-hidden="true"></i></div>
+      <div class="svc-t">تطوير تطبيقات موبايل</div>
+      <p class="svc-d">تطبيقات Android وiOS بتقنية Flutter عالية الأداء والسرعة</p>
+    </div>
+    <div class="svc">
+      <div class="svc-ico"><i class="ti ti-palette" aria-hidden="true"></i></div>
+      <div class="svc-t">تصميم UI/UX</div>
+      <p class="svc-d">واجهات جذابة وسهلة الاستخدام تعزز تجربة كل مستخدم</p>
+    </div>
+    <div class="svc">
+      <div class="svc-ico"><i class="ti ti-database" aria-hidden="true"></i></div>
+      <div class="svc-t">قواعد البيانات</div>
+      <p class="svc-d">تصميم وتحسين قواعد بيانات فعّالة وسريعة الأداء</p>
+    </div>
+    <div class="svc">
+      <div class="svc-ico"><i class="ti ti-building-store" aria-hidden="true"></i></div>
+      <div class="svc-t">حلول إدارة الأعمال</div>
+      <p class="svc-d">أنظمة متكاملة لإدارة المحلات والمخازن والشركات الصغيرة</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="team">
+  <div class="sh">
+    <div class="stg">Our Team</div>
+    <h2 class="stitle">فريق BM</h2>
+    <p class="ssub">فريق شغوف بالتقنية ومتخصص في بناء حلول رقمية احترافية</p>
+  </div>
+  <div class="team-grid">
+    <div class="tm-card">
+      <div class="tm-av">BM</div>
+      <div class="tm-name">GROUB BM</div>
+      <div class="tm-role">مطور تطبيقات موبايل</div>
+    </div>
+    <div class="tm-card">
+      <div class="tm-av" style="color:var(--accent);background:rgba(0,212,255,.1);border-color:rgba(0,212,255,.2)">UI</div>
+      <div class="tm-name">فريق التصميم</div>
+      <div class="tm-role">مصمم واجهات UI/UX</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="about-box">
+    <div class="abt">
+      <div class="stg" style="margin-bottom:.45rem">About</div>
+      <h2>لماذا <span>GROUB BM</span>؟</h2>
+      <p>فريق متخصص في بناء حلول رقمية تناسب السوق الجزائري والعربي. نؤمن أن التطبيق الجيد يكون بسيطاً وسريعاً وموثوقاً في آن واحد.</p>
+      <div class="feats">
+        <div class="feat"><div class="fck"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i></div><span>تسليم في الوقت المحدد</span></div>
+        <div class="feat"><div class="fck"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i></div><span>دعم تقني مستمر بعد الإطلاق</span></div>
+        <div class="feat"><div class="fck"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i></div><span>تصميم يعكس هوية عملك البصرية</span></div>
+        <div class="feat"><div class="fck"><i class="ti ti-check" style="font-size:10px" aria-hidden="true"></i></div><span>أسعار تناسب جميع الميزانيات</span></div>
+      </div>
+    </div>
+    <div class="astats">
+      <div class="ast"><div class="an">100%</div><div class="al">التزام تام بمتطلبات كل عميل</div></div>
+      <div class="ast"><div class="an">24/7</div><div class="al">دعم تقني متواصل على مدار الساعة</div></div>
+      <div class="ast"><div class="an">∞</div><div class="al">مشاريع قادمة في الطريق</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="contact-box">
+    <div class="stg">Contact</div>
+    <h2>هل لديك مشروع؟</h2>
+    <p>سواء كنت تريد تطبيقاً جديداً أو تطوير فكرة موجودة —<br>نحن هنا لتحويل فكرتك إلى واقع</p>
+    <div class="clinks">
+      <a href="mailto:your@email.com" class="clink"><i class="ti ti-mail" aria-hidden="true"></i>البريد الإلكتروني</a>
+      <a href="https://wa.me/213XXXXXXXX" class="clink" target="_blank"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i>واتساب</a>
+      <a href="https://github.com/groub-bm" class="clink" target="_blank"><i class="ti ti-brand-github" aria-hidden="true"></i>GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>صُنع بـ ♥ بواسطة <em>GROUB BM</em> · جميع الحقوق محفوظة © 2025</p>
+</footer>
+
+<script>
+const slides = [
+  {url:"https://images.unsplash.com/photo-1518770660439-4636190af475?w=500&q=80",cat:"Technology",name:"تقنيات متطورة"},
+  {url:"https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=500&q=80",cat:"Development",name:"تطوير برمجي"},
+  {url:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500&q=80",cat:"Code",name:"كود احترافي"},
+  {url:"https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=500&q=80",cat:"Mobile",name:"تطبيقات موبايل"},
+  {url:"https://images.unsplash.com/photo-1551650975-87deedd944c3?w=500&q=80",cat:"UI/UX",name:"تصميم واجهات"},
+  {url:"https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=500&q=80",cat:"Team",name:"فريق محترف"},
+  {url:"https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=500&q=80",cat:"Workspace",name:"بيئة عمل مثالية"},
+  {url:"https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=500&q=80",cat:"Business",name:"حلول أعمال"},
+  {url:"https://images.unsplash.com/photo-1573164713988-8665fc963095?w=500&q=80",cat:"Digital",name:"تحول رقمي"},
+];
+const track = document.getElementById('track');
+[...slides, ...slides].forEach(s => {
+  const c = document.createElement('div');
+  c.className = 'scard';
+  c.innerHTML = `<img src="${s.url}" alt="${s.name}" loading="lazy"><div class="scard-body"><div class="scard-cat">${s.cat}</div><div class="scard-name">${s.name}</div></div>`;
+  track.appendChild(c);
+});
+
+document.querySelectorAll('.stag').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelector('.sinput-wrap input').value = t.textContent;
+  });
+});
+
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', function(){
+    document.querySelectorAll('.nav-links a').forEach(x => x.classList.remove('act'));
+    this.classList.add('act');
+  });
+});
+</script>
+</body>
+</html>
